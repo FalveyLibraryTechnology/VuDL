@@ -39,7 +39,22 @@ app.use("/api/auth", getAuthRouter());
 app.use("/api/ingest", ingestRouter);
 app.use("/api/edit", editRouter);
 app.use("/messenger", messengerRouter);
-app.use("/queue", passport.initialize(), passport.session(), requireLogin, queueRouter);
+app.use(
+    "/queue",
+    passport.initialize(),
+    passport.session(),
+    requireLogin,
+    function (req, res, next) {
+        // Arena runs its own Express 4 body-parser (1.x), which only skips an already-parsed
+        // body when req._body is set; Express 5's parser no longer sets it, so we set it here
+        // to avoid a "stream is not readable" error when Arena re-reads a consumed body:
+        if (req.body !== undefined) {
+            (req as typeof req & { _body?: boolean })._body = true;
+        }
+        next();
+    },
+    queueRouter,
+);
 
 /**
  * Get port from environment and store in Express.
