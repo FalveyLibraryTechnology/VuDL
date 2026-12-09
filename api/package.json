@@ -31,7 +31,7 @@
     "express": "^5.3.0",
     "express-session": "^1",
     "formidable": "^3.5.4",
-    "glob": "^14.0.2",
+    "glob": "^15",
     "http-status-codes": "^2",
     "ini": "^7.0.0",
     "ioredis": "^6.0.0",
@@ -45,7 +45,7 @@
     "node-tesseract-ocr": "^2",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
-    "pdfkit": "^0.20",
+    "pdfkit": "^0.21",
     "sharp": "^0.35",
     "sqlite3": "^6",
     "tmp": "^0.2.1",
@@ -72,7 +72,7 @@
     "prettier": "^3",
     "supertest": "^7",
     "ts-jest": "^29",
-    "typescript": "^5",
+    "typescript": "^6",
     "typescript-eslint": "^8.72.1"
   }
 }
