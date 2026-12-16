@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file, in reverse chronological order by release.
 
+## Next Release - TBD
+
+### Added
+
+- Nothing
+
+### Changed
+
+- Updated dependencies.
+
+### Deprecated
+
+- Nothing.
+
+### Removed
+
+- Nothing.
+
+### Fixed
+
+- Arena compatibility with express 5.
+- Compatibility with Tika 4+.
+
 ## 2.7.0 - 2026-11-17
 
 ### Added
