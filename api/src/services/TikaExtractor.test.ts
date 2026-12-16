@@ -30,7 +30,9 @@ describe("TikaExtractor", () => {
         expect(deleteSpy).toHaveBeenCalledTimes(1);
         expect(deleteSpy).toHaveBeenCalledWith(filename);
         expect(execSync).toHaveBeenCalledTimes(1);
-        expect(execSync).toHaveBeenCalledWith("java -jar /tika.jar --text -eUTF8 foo", { maxBuffer: Infinity });
+        expect(execSync).toHaveBeenCalledWith("java -jar /tika.jar --text --encoding=UTF8 foo", {
+            maxBuffer: Infinity,
+        });
     });
 
     it("makes an appropriate CLI call with config XML", () => {
@@ -50,7 +52,7 @@ describe("TikaExtractor", () => {
         expect(deleteSpy).toHaveBeenCalledTimes(1);
         expect(deleteSpy).toHaveBeenCalledWith(filename);
         expect(execSync).toHaveBeenCalledTimes(1);
-        expect(execSync).toHaveBeenCalledWith("java -jar /tika.jar --text -eUTF8 --config=/foo.xml foo", {
+        expect(execSync).toHaveBeenCalledWith("java -jar /tika.jar --text --encoding=UTF8 --config=/foo.xml foo", {
             maxBuffer: Infinity,
         });
     });
