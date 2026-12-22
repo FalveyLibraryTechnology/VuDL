@@ -72,7 +72,7 @@
     "prettier": "^3",
     "supertest": "^7",
     "ts-jest": "^29",
-    "typescript": "^5",
+    "typescript": "^7",
     "typescript-eslint": "^8.72.1"
   }
 }
