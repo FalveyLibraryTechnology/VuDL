@@ -26,7 +26,7 @@
     "@mui/x-tree-view": "^8",
     "@tinymce/tinymce-react": "^6",
     "dayjs": "^1",
-    "html-react-parser": "^5",
+    "html-react-parser": "^6",
     "identity-obj-proxy": "^3.0.0",
     "next": "16.4.5",
     "react": "^19",
