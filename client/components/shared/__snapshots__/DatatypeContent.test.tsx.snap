@@ -42,7 +42,7 @@ exports[`DatatypeContent renders object on application/pdf 1`] = `
 exports[`DatatypeContent renders textarea on text primaryType 1`] = `
 <DocumentFragment>
   <div
-    class="viewContentText MuiBox-root css-0"
+    class="viewContentText MuiBox-root css-1kxrhf3"
   >
     testXml
   </div>

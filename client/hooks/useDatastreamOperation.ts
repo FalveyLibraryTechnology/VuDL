@@ -206,7 +206,7 @@ const useDatastreamOperation = () => {
         try {
             const response =  await fetchBlob(viewObjectDatastreamUrl(currentPid, activeDatastream));
             const mimeType: string = response?.headers?.get("Content-Type").split(";")[0];
-            const data = mimeType.match(/text\/[-+.\w]+/)
+            const data = mimeType === "application/xml" || mimeType.match(/text\/[-+.\w]+/)
                 ? await response.blob.text()
                 : URL.createObjectURL(response?.blob);
             return {

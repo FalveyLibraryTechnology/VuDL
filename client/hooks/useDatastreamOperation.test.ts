@@ -525,8 +525,8 @@ describe("useDatastreamOperation", () => {
             expect(response.mimeType).toEqual("image/jpeg");
         });
 
-        it("calls text value", async () => {
-            headers.append("Content-Type", "text/xml");
+        it.each(["text/xml", "application/xml"])("reads %s as text", async (mimeType) => {
+            headers.append("Content-Type", mimeType);
             fetchValues.action.fetchBlob.mockResolvedValue({
                 headers,
                 blob
@@ -535,7 +535,7 @@ describe("useDatastreamOperation", () => {
             const response = await viewDatastream();
 
             expect(createObjectURL).not.toHaveBeenCalledWith(blob);
-            expect(response.mimeType).toEqual("text/xml");
+            expect(response.mimeType).toEqual(mimeType);
             expect(response.data).toEqual("test4");
         });
 
