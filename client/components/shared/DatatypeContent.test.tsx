@@ -20,6 +20,17 @@ describe("DatatypeContent", () => {
         expect(asFragment()).toMatchSnapshot();
     });
 
+    it.each(["text/xml", "application/xml"])("indents %s and preserves mixed content", (mimeType) => {
+        const data = "<root><p>Hello <b>there</b>!</p><item/></root>";
+        const { container } = render(<DatatypeContent data={data} mimeType={mimeType} />);
+        expect(container.textContent).toBe("<root>\n  <p>Hello <b>there</b>!</p>\n  <item/>\n</root>");
+    });
+
+    it("falls back to source for malformed XML", () => {
+        const { container } = render(<DatatypeContent data="<broken>" mimeType="text/xml" />);
+        expect(container.textContent).toBe("<broken>");
+    });
+
     it("renders textarea on text primaryType", () => {
         props.data = "testXml";
         props.mimeType = "text/xml";
